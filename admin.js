@@ -4883,6 +4883,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const ladiesInput = document.getElementById('edit-program-ladies');
         if (ladiesInput) ladiesInput.value = item.women_friendly ? 'true' : 'false';
 
+        const geriPlandaInput = document.getElementById('edit-program-geri-planda');
+        if (geriPlandaInput) geriPlandaInput.value = item.geri_planda ? 'true' : 'false';
+
         // Yayın Durumu (status)
         const statusInput = document.getElementById('edit-program-status');
         if (statusInput) {
@@ -5133,6 +5136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const teacher = document.getElementById('edit-program-teacher')?.value.trim() || '';
         const organization = document.getElementById('edit-program-organization')?.value.trim() || '';
         const women_friendly = document.getElementById('edit-program-ladies')?.value === 'true';
+        const geri_planda = document.getElementById('edit-program-geri-planda')?.value === 'true';
         const status = document.getElementById('edit-program-status')?.value || 'active';
         const photo_url = document.getElementById('edit-program-photo-url')?.value.trim() || '';
         const logo_url = document.getElementById('edit-program-logo-url')?.value.trim() || '';
@@ -5152,6 +5156,7 @@ document.addEventListener('DOMContentLoaded', () => {
             teacher !== (initialProgramState.teacher || '') ||
             organization !== (initialProgramState.organization || '') ||
             women_friendly !== (!!initialProgramState.women_friendly) ||
+            geri_planda !== (!!initialProgramState.geri_planda) ||
             (status === 'active' ? 'active' : 'inactive') !== ((initialProgramState.status || 'active').toLowerCase() === 'active' ? 'active' : 'inactive') ||
             photo_url !== (initialProgramState.photo_url || '') ||
             logo_url !== (initialProgramState.logo_url || '') ||
@@ -5221,6 +5226,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const organization = document.getElementById('edit-program-organization').value.trim();
         const organization_id = document.getElementById('edit-program-org-select')?.value || null;
         const women_friendly = document.getElementById('edit-program-ladies').value === 'true';
+        const geri_planda = document.getElementById('edit-program-geri-planda')?.value === 'true';
         const status = document.getElementById('edit-program-status').value;
         const photo_url = document.getElementById('edit-program-photo-url').value.trim();
         const logo_url_element = document.getElementById('edit-program-logo-url');
@@ -5301,6 +5307,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 organization,
                 organization_id,
                 women_friendly,
+                geri_planda,
                 status,
                 photo_url,
                 logo_url,
